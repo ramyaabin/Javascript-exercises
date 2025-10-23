@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+      h1 {
+        color: #333;
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: center;
+      }
+      .container {
+        background-color: #2c3e50;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        width: 300px;
+        margin: auto;
+
+        /* Flexbox for center alignment */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        /* Include padding in width */
+        box-sizing: border-box;
+      }
+      label {
+        display: block;
+        margin-bottom: 10px;
+        color: #ecf0f1;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 20px;
+        border: none;
+        border-radius: 5px;
+      }
+      button {
+        background-color: #3498db;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: #2980b9;
+      }
+      #result {
+        color: #ecf0f1;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Monthly Saving Calculator</h1>
+    <div class="container">
+      <label for="income">Enter Monthly Income:</label>
+      <input type="text" id="income" name="income" placeholder="e.g., 2000" />
+      <label for="Rent">Enter Monthly Rent</label>
+      <input type="text" id="rent" name="rent" placeholder="e.g., 800" />
+      <label for="Utilities">Enter Monthly Utilities</label>
+      <input
+        type="text"
+        id="utilities"
+        name="utilities"
+        placeholder="e.g., 800"
+      />
+      <label for="Groceries">Enter Monthly Groceries</label>
+      <input
+        type="text"
+        id="groceries"
+        name="groceries"
+        placeholder="e.g., 400"
+      />
+      <label for="Transportation">Enter Monthly Transportation</label>
+      <input
+        type="text"
+        id="transportation"
+        name="transportation"
+        placeholder="e.g., 200"
+      />
+      <label for="Miscellaneous">Enter Monthly Miscellaneous Expenses</label>
+      <input
+        type="text"
+        id="miscellaneous"
+        name="miscellaneous"
+        placeholder="e.g., 200"
+      />
+      <label for="Internet">Enter Monthly Internet</label>
+      <button type="button" onclick="calculateSavings()">
+        Calculate Monthly Savings
+      </button>
+      <h2 id="result"></h2>
+    </div>
+    <script>
+      function calculateSavings() {
+        // Get input values
+        const income = parseFloat(document.getElementById("income").value) || 0;
+        const rent = parseFloat(document.getElementById("rent").value) || 0;
+        const utilities =
+          parseFloat(document.getElementById("utilities").value) || 0;
+        const groceries =
+          parseFloat(document.getElementById("groceries").value) || 0;
+        const transportation =
+          parseFloat(document.getElementById("transportation").value) || 0;
+        const miscellaneous =
+          parseFloat(document.getElementById("miscellaneous").value) || 0;
+
+        // Calculate total expenses
+        const totalExpenses =
+          rent + utilities + groceries + transportation + miscellaneous;
+
+        // Calculate savings
+        const savings = income - totalExpenses;
+
+        // Display result
+        const resultElement = document.getElementById("result");
+        if (savings >= 0) {
+          resultElement.textContent = `Your Monthly Savings: $${savings.toFixed(
+            2
+          )}`;
+        } else {
+          resultElement.textContent = `You are overspending by $${Math.abs(
+            savings
+          ).toFixed(2)}`;
+        }
+      }
+    </script>
+  </body>
+</html>

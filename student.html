@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Grading System</title>
+  </head>
+  <style>
+    .body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      background-color: #2c3e50;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      width: 300px;
+      margin: auto;
+
+      /* Flexbox for center alignment */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      /* Include padding in width */
+      box-sizing: border-box;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      color: #ecf0f1;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: #3498db;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+    #results {
+      margin-top: 20px;
+      padding: 20px;
+      background-color: #ecf0f1;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+  <body>
+    <h1>Student Grading System</h1>
+    <div class="container" id="student">
+      <form>
+        <label for="studentName">Student Name:</label>
+        <input
+          type="text"
+          id="studentName"
+          name="studentName"
+          required
+        /><br /><br />
+
+        <label for="rollNumber">Roll Number:</label>
+        <input
+          type="text"
+          id="rollNumber"
+          name="rollNumber"
+          required
+        /><br /><br />
+
+        <h4>Subjects:</h4>
+
+        <label for="maths">Mathematics:</label>
+        <input type="text" id="maths" name="maths" required /><br /><br />
+
+        <label for="science">Human/Environmental Science:</label>
+        <input type="text" id="science" name="science" required /><br /><br />
+
+        <label for="eng">English:</label>
+        <input type="eng" id="eng" name="eng" required /><br /><br />
+
+        <button type="button" onclick="calculateGrade()">Calculate Grade</button
+        ><br /><br />
+      </form>
+    </div>
+
+    <div id="results">
+      <h2>Results:</h2>
+      <div id="results">
+        <h2>Results:</h2>
+        <table border="1" cellpadding="10" cellspacing="0" id="resultsTable">
+          <tr>
+            <th>Name</th>
+            <th>Roll Number</th>
+            <th>Total Marks</th>
+            <th>Average</th>
+            <th>Grade</th>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      function calculateGrade() {
+        const name = document.getElementById("studentName").value;
+        const roll = document.getElementById("rollNumber").value;
+        const maths = parseFloat(document.getElementById("maths").value);
+        const science = parseFloat(document.getElementById("science").value);
+        const eng = parseFloat(document.getElementById("eng").value);
+
+        if (isNaN(maths) || isNaN(science) || isNaN(eng)) {
+          alert("Please enter valid marks for all subjects.");
+          return;
+        }
+
+        const total = maths + science + eng;
+        const average = total / 3;
+        let grade;
+
+        if (average >= 90) grade = "A";
+        else if (average >= 80) grade = "B";
+        else if (average >= 70) grade = "C";
+        else if (average >= 60) grade = "D";
+        else grade = "F";
+
+        // Get the table
+        const table = document.getElementById("resultsTable");
+
+        // Insert a new row at the end
+        const row = table.insertRow(-1);
+
+        // Insert cells for each column
+        const cell1 = row.insertCell(0);
+        const cell2 = row.insertCell(1);
+        const cell3 = row.insertCell(2);
+        const cell4 = row.insertCell(3);
+        const cell5 = row.insertCell(4);
+
+        // Fill cells with student info
+        cell1.innerText = name;
+        cell2.innerText = roll;
+        cell3.innerText = total;
+        cell4.innerText = average.toFixed(2);
+        cell5.innerText = grade;
+
+        // Optionally, reset the form after submission
+        document.querySelector("form").reset();
+      }
+    </script>
+  </body>
+</html>
